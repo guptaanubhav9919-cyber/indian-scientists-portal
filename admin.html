@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin panel for managing scientists, professors, and news articles on the BharatScience portal.">
+  <title>Admin Panel - BharatScience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-icon">🔬</span>
+        <span class="navbar__logo-text">Bharat<span class="text-gold">Science</span></span>
+      </a>
+      <div class="navbar__links" id="navLinks">
+        <a href="index.html" class="navbar__link" data-page="home">Home</a>
+        <a href="professors.html" class="navbar__link" data-page="professors">Scientists</a>
+        <a href="institutions.html" class="navbar__link" data-page="institutions">Institutions</a>
+        <a href="news.html" class="navbar__link" data-page="news">News</a>
+        <a href="admin.html" class="navbar__link" data-page="admin">✏️ Edit</a>
+      </div>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="section section--page-header">
+    <div class="container">
+      <h1 class="section__title">✏️ Admin Panel</h1>
+      <p class="section__subtitle">Add, edit, and manage scientists and news articles</p>
+    </div>
+  </section>
+
+  <!-- Admin Content -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Admin Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab admin-tab--active" data-tab="scientists" id="tabScientists" aria-selected="true" role="tab">Scientists</button>
+        <button class="admin-tab" data-tab="news" id="tabNews" aria-selected="false" role="tab">News</button>
+        <button class="admin-tab" data-tab="data" id="tabData" aria-selected="false" role="tab">Import/Export</button>
+      </div>
+
+      <!-- Scientists Tab -->
+      <div class="admin-panel" id="scientistsTab" role="tabpanel" aria-labelledby="tabScientists">
+        <div class="admin-panel__header">
+          <button class="btn btn--primary" id="addScientistBtn" aria-label="Add new scientist">+ Add New Scientist</button>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-table" id="scientistsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Institution</th>
+                <th>Department</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- JS will populate rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- News Tab -->
+      <div class="admin-panel admin-panel--hidden" id="newsTab" role="tabpanel" aria-labelledby="tabNews">
+        <div class="admin-panel__header">
+          <button class="btn btn--primary" id="addNewsBtn" aria-label="Add news article">+ Add News Article</button>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-table" id="newsTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Headline</th>
+                <th>Category</th>
+                <th>Source</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- JS will populate rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Import/Export Tab -->
+      <div class="admin-panel admin-panel--hidden" id="dataTab" role="tabpanel" aria-labelledby="tabData">
+        <div class="admin-data-section">
+          <h3 class="admin-data-section__title">Export Data</h3>
+          <p class="admin-data-section__desc">Download all scientists and news data as a JSON file.</p>
+          <button class="btn btn--primary" id="exportDataBtn" aria-label="Export all data">📥 Export All Data</button>
+        </div>
+        <div class="admin-data-section">
+          <h3 class="admin-data-section__title">Import Data</h3>
+          <p class="admin-data-section__desc">Upload a JSON file to import scientists and news data.</p>
+          <div class="admin-data-section__upload">
+            <input type="file" id="importFileInput" accept=".json" aria-label="Choose JSON file to import">
+            <button class="btn btn--secondary" id="importDataBtn" aria-label="Import data from file">📤 Import Data</button>
+          </div>
+        </div>
+        <div class="admin-data-section admin-data-section--danger">
+          <h3 class="admin-data-section__title">Reset Data</h3>
+          <p class="admin-data-section__desc">⚠️ This will reset all data to the default values. Any custom additions will be permanently lost.</p>
+          <button class="btn btn--danger" id="resetDataBtn" aria-label="Reset all data to defaults">🔄 Reset to Default</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin form modal">
+    <div class="modal__overlay" id="modalOverlay"></div>
+    <div class="modal__content" id="modalContent">
+      <!-- JS will populate with the appropriate add/edit form -->
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__content">
+        <div class="footer__section">
+          <h3 class="footer__title">🔬 Bharat<span class="text-gold">Science</span></h3>
+          <p class="footer__text">A comprehensive portal celebrating Indian scientists, professors, and their contributions to global knowledge.</p>
+        </div>
+        <div class="footer__section">
+          <h4 class="footer__title">Quick Links</h4>
+          <div class="footer__links">
+            <a href="professors.html" class="footer__link">Scientists Directory</a>
+            <a href="institutions.html" class="footer__link">Institutions</a>
+            <a href="news.html" class="footer__link">Science News</a>
+            <a href="admin.html" class="footer__link">Admin Panel</a>
+          </div>
+        </div>
+        <div class="footer__section">
+          <h4 class="footer__title">About</h4>
+          <p class="footer__text">This portal is editable. Use the Admin panel to add professors, update information, and post news articles.</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 BharatScience Portal. Built to celebrate Indian scientific excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data/institutions.js"></script>
+  <script src="data/professors.js"></script>
+  <script src="data/news.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
