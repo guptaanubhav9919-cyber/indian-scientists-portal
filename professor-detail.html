@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailed profile of an Indian scientist including research areas, publications, awards, and academic background.">
+  <title>Scientist Profile - BharatScience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-icon">🔬</span>
+        <span class="navbar__logo-text">Bharat<span class="text-gold">Science</span></span>
+      </a>
+      <div class="navbar__links" id="navLinks">
+        <a href="index.html" class="navbar__link" data-page="home">Home</a>
+        <a href="professors.html" class="navbar__link" data-page="professors">Scientists</a>
+        <a href="institutions.html" class="navbar__link" data-page="institutions">Institutions</a>
+        <a href="news.html" class="navbar__link" data-page="news">News</a>
+        <a href="admin.html" class="navbar__link" data-page="admin">✏️ Edit</a>
+      </div>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Profile Content -->
+  <section class="section section--page-header">
+    <div class="container">
+      <a href="professors.html" class="back-link" id="backLink">← Back to Directory</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div id="professorProfile">
+        <!-- JS will populate this with:
+          - .profile__header (avatar, name, designation, institution badge)
+          - .profile__bio
+          - .profile__section with .profile__tags (Research Areas)
+          - .profile__section with .profile__awards-list (Awards & Achievements)
+          - .profile__section with .profile__papers-list (Key Publications)
+          - .profile__section with .profile__education-list (Education)
+          - .profile__links (Google Scholar, Institutional Page, ORCID buttons)
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__content">
+        <div class="footer__section">
+          <h3 class="footer__title">🔬 Bharat<span class="text-gold">Science</span></h3>
+          <p class="footer__text">A comprehensive portal celebrating Indian scientists, professors, and their contributions to global knowledge.</p>
+        </div>
+        <div class="footer__section">
+          <h4 class="footer__title">Quick Links</h4>
+          <div class="footer__links">
+            <a href="professors.html" class="footer__link">Scientists Directory</a>
+            <a href="institutions.html" class="footer__link">Institutions</a>
+            <a href="news.html" class="footer__link">Science News</a>
+            <a href="admin.html" class="footer__link">Admin Panel</a>
+          </div>
+        </div>
+        <div class="footer__section">
+          <h4 class="footer__title">About</h4>
+          <p class="footer__text">This portal is editable. Use the Admin panel to add professors, update information, and post news articles.</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 BharatScience Portal. Built to celebrate Indian scientific excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data/institutions.js"></script>
+  <script src="data/professors.js"></script>
+  <script src="data/news.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
